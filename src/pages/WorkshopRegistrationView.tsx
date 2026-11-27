@@ -62,17 +62,19 @@ export const WorkshopRegistrationView: React.FC<WorkshopRegistrationViewProps> =
     subheading: 'AI Website Building Workshop',
     tagline: 'Build Your Own Website with AI!',
     fee: 99,
-    date: '28 November 2026',
-    time: '5:00 PM – 7:00 PM',
-    mode: 'Online Workshop',
-    helpline: '93443 37331',
+    date: '05 December 2026',
+    time: '10:30 AM – 12:30 PM',
+    mode: 'Offline Workshop (நேரடி வகுப்பு)',
+    venue: 'We Grow Skill Campus – Srivilliputhur',
+    address: 'No. 129, North Car Street, Opp. Bombay Textiles, Above Pathras Kids & Gift Shop, Srivilliputhur – 626125',
+    helpline: '+91 9363337331',
     features: [
-      { icon: Globe, text: 'Build a real website with AI', color: '#2563EB' },
-      { icon: Code, text: 'No coding needed', color: '#DC2626' },
-      { icon: Laptop, text: 'Live, hands-on learning', color: '#059669' },
-      { icon: Rocket, text: 'Publish your own website live', color: '#7C3AED' },
+      { icon: Globe, text: 'AI பயன்படுத்தி Website உருவாக்குவது எப்படி?', color: '#2563EB' },
+      { icon: Code, text: 'Coding தெரியாமலேயே Website உருவாக்குவது எப்படி?', color: '#DC2626' },
+      { icon: Rocket, text: 'உருவாக்கிய Website-ஐ Publish செய்வது எப்படி?', color: '#7C3AED' },
+      { icon: Laptop, text: 'நேரடி வகுப்பு (Hands-on Offline Workshop)', color: '#059669' },
       { icon: Award, text: 'Official Certificate of Participation', color: '#D97706' },
-      { icon: Zap, text: 'Free AI Website Templates & Prompts', color: '#F59E0B' },
+      { icon: Zap, text: 'CODING அனுபவம் தேவையில்லை!', color: '#F59E0B' },
     ],
   };
 
@@ -395,21 +397,22 @@ export const WorkshopRegistrationView: React.FC<WorkshopRegistrationViewProps> =
             <div className="bg-orange-500/20 border border-orange-500/35 rounded-xl p-3.5 mb-6 relative z-10 text-xs text-orange-100 leading-relaxed">
               <strong className="text-orange-300 block mb-1 font-bold">📲 What Happens Next:</strong>
               1. A confirmation receipt has been dispatched to your email &amp; WhatsApp.<br />
-              2. The live meeting link (Google Meet / Zoom) will be sent to your WhatsApp 2 hours before 5:00 PM on 28th Nov.<br />
-              3. Keep your laptop/desktop ready with Chrome browser.
+              2. Venue: <strong>{workshopDetails.venue}</strong> ({workshopDetails.address}).<br />
+              3. Timing: <strong>{workshopDetails.date} from {workshopDetails.time}</strong>.<br />
+              4. Please arrive 15 minutes before 10:30 AM at the campus.
             </div>
 
             {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row gap-3 relative z-10">
               <a
-                href={`https://wa.me/919344337331?text=${encodeURIComponent(
-                  `Hi WeGrow! I have registered for WebSpark AI Workshop. My Reg ID is ${confirmedTicket.registrationId}. Please add me to the workshop WhatsApp group.`
+                href={`https://wa.me/919363337331?text=${encodeURIComponent(
+                  `Hi WeGrow! I have registered for WebSpark AI Workshop. My Reg ID is ${confirmedTicket.registrationId}. Please share workshop directions & updates.`
                 )}`}
                 target="_blank"
                 rel="noreferrer"
                 className="flex-1 flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20BD5A] text-white font-black py-3 px-4 rounded-xl text-xs sm:text-sm shadow-md transition"
               >
-                <Share2 size={16} /> Join WhatsApp Support Group
+                <Share2 size={16} /> Join WhatsApp Support
               </a>
 
               <button
@@ -494,21 +497,36 @@ export const WorkshopRegistrationView: React.FC<WorkshopRegistrationViewProps> =
                   <div>
                     <span className="text-[9px] sm:text-[10px] font-bold text-slate-300 uppercase block">Time</span>
                     <span className="text-[11px] sm:text-xs font-black text-white whitespace-nowrap">
-                      5:00 - 7:00 PM
+                      10:30 AM – 12:30 PM
                     </span>
                   </div>
                 </div>
 
                 <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-1.5 sm:gap-2.5">
                   <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-blue-500/25 border border-blue-500/40 flex items-center justify-center text-blue-300 shrink-0">
-                    <Laptop size={16} />
+                    <MapPin size={16} />
                   </div>
                   <div>
                     <span className="text-[9px] sm:text-[10px] font-bold text-slate-300 uppercase block">Mode</span>
                     <span className="text-[11px] sm:text-xs font-black text-white whitespace-nowrap">
-                      Online Live
+                      Offline Workshop
                     </span>
                   </div>
+                </div>
+              </div>
+
+              {/* Venue Address Banner */}
+              <div className="bg-white/10 border border-white/15 rounded-2xl p-3.5 sm:p-4 backdrop-blur-md flex items-start gap-3">
+                <div className="w-9 h-9 rounded-xl bg-emerald-500/25 border border-emerald-500/40 flex items-center justify-center text-emerald-300 shrink-0 mt-0.5">
+                  <MapPin size={18} />
+                </div>
+                <div className="text-xs">
+                  <span className="font-black text-amber-300 block text-xs sm:text-sm">
+                    {workshopDetails.venue} (நேரடி வகுப்பு)
+                  </span>
+                  <p className="text-slate-200 mt-0.5 leading-relaxed text-[11px] sm:text-xs">
+                    {workshopDetails.address}
+                  </p>
                 </div>
               </div>
 
@@ -805,7 +823,7 @@ export const WorkshopRegistrationView: React.FC<WorkshopRegistrationViewProps> =
           WeGrow Skill Campus &amp; B School &bull; AI Lab Innovation Hub
         </p>
         <p className="mt-1">
-          Helpline: <strong className="text-orange-400">{workshopDetails.helpline}</strong> &bull; Sivakasi &amp; Virudhunagar, Tamil Nadu
+          Helpline: <strong className="text-orange-400">{workshopDetails.helpline}</strong> &bull; Srivilliputhur &amp; Virudhunagar, Tamil Nadu
         </p>
       </footer>
     </div>

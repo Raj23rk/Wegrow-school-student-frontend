@@ -33,8 +33,8 @@ export const AdminWorkshopRegistrations: React.FC = () => {
     pendingRegistrations: 0,
     totalRevenue: 0,
     todayRegistrations: 0,
-    workshopDate: '28 November 2026',
-    workshopTime: '5:00 PM – 7:00 PM',
+    workshopDate: '05 December 2026',
+    workshopTime: '10:30 AM – 12:30 PM',
     ticketPrice: 99,
   });
 
@@ -202,7 +202,7 @@ export const AdminWorkshopRegistrations: React.FC = () => {
             </h1>
             <p className="text-xs sm:text-sm text-slate-600 mt-1">
               Live school student participants, Razorpay fee collections (₹99), and attendee roster for{' '}
-              <strong className="text-orange-600 font-extrabold">28 November 2026</strong> (5:00 PM – 7:00 PM).
+              <strong className="text-orange-600 font-extrabold">05 December 2026</strong> (10:30 AM – 12:30 PM).
             </p>
           </div>
 
@@ -573,7 +573,7 @@ export const AdminWorkshopRegistrations: React.FC = () => {
               </div>
               <div className="flex justify-between border-b border-slate-200/80 pb-2">
                 <span className="text-slate-500 font-medium">Date &amp; Time:</span>
-                <span className="font-bold text-orange-600">28 Nov 2026, 5:00 - 7:00 PM</span>
+                <span className="font-bold text-orange-600">05 Dec 2026, 10:30 AM - 12:30 PM</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-500 font-medium">Payment ID:</span>
@@ -592,7 +592,7 @@ export const AdminWorkshopRegistrations: React.FC = () => {
               </button>
               <a
                 href={`https://wa.me/91${selectedTicket.phone.replace(/\D/g, '')}?text=${encodeURIComponent(
-                  `Hi ${selectedTicket.studentName}! Your WebSpark AI Workshop Pass (${selectedTicket.registrationId}) is confirmed for 28 Nov 2026 5:00 PM.`
+                  `Hi ${selectedTicket.studentName}! Your WebSpark AI Workshop Pass (${selectedTicket.registrationId}) is confirmed for 05 Dec 2026 10:30 AM at Srivilliputhur Campus.`
                 )}`}
                 target="_blank"
                 rel="noreferrer"
