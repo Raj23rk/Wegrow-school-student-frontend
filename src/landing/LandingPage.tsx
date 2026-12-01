@@ -15,9 +15,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenLogin, onOpenWor
     <div className="min-h-screen flex flex-col bg-cream font-nunito text-navy-light overflow-x-hidden">
       {/* Workshop Announcement Strip */}
       {onOpenWorkshop && (
-        <div className="bg-gradient-to-r from-[#0B1F4D] via-[#1A3675] to-[#F26A1B] text-white px-4 py-2 text-center text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 shadow-inner">
+        <div className="bg-gradient-to-r from-[#0B1F4D] via-[#1A3675] to-[#F26A1B] text-white px-4 py-2 text-center text-xs sm:text-sm font-extrabold flex flex-wrap items-center justify-center gap-2 shadow-inner">
           <span className="animate-pulse">🔥</span>
-          <span>WebSpark AI Workshop: Build Your Own Website with AI! (05 Dec 2026, 10:30 AM - 12:30 PM &bull; Srivilliputhur Campus)</span>
+          <span>New Workshops Open: Power BI (19 Dec) &amp; PayTech Builder (React + Python + Razorpay)</span>
           <span className="hidden sm:inline">&bull; Fee: ₹99 Only</span>
           <button
             onClick={onOpenWorkshop}

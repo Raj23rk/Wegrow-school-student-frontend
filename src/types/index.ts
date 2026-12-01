@@ -242,6 +242,7 @@ export interface PaymentItem {
 export interface WorkshopRegistration {
   _id?: string;
   registrationId: string;
+  workshopId?: string;
   workshopName: string;
   studentName: string;
   email: string;

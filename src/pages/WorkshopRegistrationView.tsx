@@ -22,6 +22,10 @@ import {
   School,
   MapPin,
   Check,
+  BarChart3,
+  Database,
+  CreditCard,
+  Layers,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { api } from '../services/api';
@@ -38,36 +42,104 @@ interface WorkshopRegistrationViewProps {
   onNavigateLogin?: () => void;
 }
 
-export const WorkshopRegistrationView: React.FC<WorkshopRegistrationViewProps> = ({
-  onBackToHome,
-  onNavigateLogin,
-}) => {
-  // Form State
-  const [studentName, setStudentName] = useState('');
-  const [email, setEmail] = useState('');
-  const [phone, setPhone] = useState('');
-  const [schoolName, setSchoolName] = useState('');
-  const [grade, setGrade] = useState('Class 9 - 10 (High School)');
-  const [city, setCity] = useState('');
-  const [notes, setNotes] = useState('');
-  const paymentAmount = 99; // Official Workshop Pass Fee (₹99)
+interface WorkshopCatalogItem {
+  id: string;
+  badge: string;
+  title: string;
+  highlightWord: string;
+  subheading: string;
+  tagline: string;
+  fee: number;
+  originalFee: number;
+  date: string;
+  time: string;
+  mode: string;
+  shortMode: string;
+  venue: string;
+  address: string;
+  helpline: string;
+  whatsappDigits: string;
+  posterUrl: string;
+  learnHeading: string;
+  features: { icon: any; text: string; color: string }[];
+}
 
-  // UI state
-  const [loading, setLoading] = useState(false);
-  const [errorMsg, setErrorMsg] = useState('');
-  const [confirmedTicket, setConfirmedTicket] = useState<WorkshopRegistration | null>(null);
-
-  const workshopDetails = {
-    title: 'WebSpark AI',
-    subheading: 'AI Website Building Workshop',
-    tagline: 'Build Your Own Website with AI!',
+const WORKSHOPS_LIST: WorkshopCatalogItem[] = [
+  {
+    id: 'power-bi-2026',
+    badge: 'Hands-On Practical Training • Build a Real-Time Project',
+    title: 'Power BI',
+    highlightWord: 'Workshop',
+    subheading: 'Learn • Build • Grow — Turn Data into Powerful Insights!',
+    tagline: 'Build a Real-Time Power BI Dashboard Project!',
     fee: 99,
+    originalFee: 999,
+    date: '19 December 2026',
+    time: '5:00 PM – 7:00 PM',
+    mode: 'Online Workshop',
+    shortMode: 'Online Workshop',
+    venue: 'Live Online Interactive Session',
+    address: 'Attend from anywhere via Google Meet / Zoom • Meeting link sent to WhatsApp & Email',
+    helpline: '9344337331',
+    whatsappDigits: '919344337331',
+    posterUrl: '/power-bi-workshop.jpg',
+    learnHeading: 'What You Will Learn:',
+    features: [
+      { icon: BarChart3, text: 'Power BI Fundamentals', color: '#2563EB' },
+      { icon: Database, text: 'Data Import & Data Cleaning', color: '#059669' },
+      { icon: Layers, text: 'Interactive Charts & Visualizations', color: '#D97706' },
+      { icon: Laptop, text: 'Dashboard Creation', color: '#7C3AED' },
+      { icon: Rocket, text: 'Real-Time Project Development', color: '#DC2626' },
+      { icon: Award, text: 'Official Certificate of Participation', color: '#F59E0B' },
+    ],
+  },
+  {
+    id: 'paytech-builder-2026',
+    badge: 'Hands-On Live Project • React + Python + Razorpay',
+    title: 'PayTech',
+    highlightWord: 'Builder',
+    subheading: 'Build an Online Payment Gateway (React + Python + Razorpay)',
+    tagline: 'Understand the complete payment flow — from Pay Now to Verified!',
+    fee: 99,
+    originalFee: 999,
+    date: 'Limited Seats Only!',
+    time: 'Hands-On Live Project',
+    mode: 'Practical Workshop (Beginner Friendly)',
+    shortMode: 'Practical Workshop',
+    venue: 'WeGrow B-School, Sivakasi',
+    address: 'Ayyapan Kovil Opp., Sivakasi – 626123',
+    helpline: '93443 37331',
+    whatsappDigits: '919344337331',
+    posterUrl: '/paytech-builder-workshop.jpg',
+    learnHeading: "What You'll Build:",
+    features: [
+      { icon: Code, text: 'React Payment UI', color: '#2563EB' },
+      { icon: Zap, text: 'Python Flask API', color: '#059669' },
+      { icon: CreditCard, text: 'Razorpay Test Checkout', color: '#7C3AED' },
+      { icon: Layers, text: 'Course Fee Payment (Name, Course & Amount)', color: '#D97706' },
+      { icon: Database, text: 'Payment Verification & Transaction Records (SQLite)', color: '#DC2626' },
+      { icon: Award, text: 'Beginner Friendly | Practical Workshop Certificate', color: '#F59E0B' },
+    ],
+  },
+  {
+    id: 'webspark-ai-2026',
+    badge: 'Live AI Website Building Workshop for School Students',
+    title: 'WebSpark',
+    highlightWord: 'AI',
+    subheading: 'AI Website Building Workshop',
+    tagline: '⚡ Build Your Own Website with AI!',
+    fee: 99,
+    originalFee: 499,
     date: '05 December 2026',
     time: '10:30 AM – 12:30 PM',
     mode: 'Offline Workshop (நேரடி வகுப்பு)',
+    shortMode: 'Offline Workshop',
     venue: 'We Grow Skill Campus – Srivilliputhur',
     address: 'No. 129, North Car Street, Opp. Bombay Textiles, Above Pathras Kids & Gift Shop, Srivilliputhur – 626125',
     helpline: '+91 9363337331',
+    whatsappDigits: '919363337331',
+    posterUrl: '/webspark-ai-workshop.jpg',
+    learnHeading: 'What Students Learn in 2 Hours:',
     features: [
       { icon: Globe, text: 'AI பயன்படுத்தி Website உருவாக்குவது எப்படி?', color: '#2563EB' },
       { icon: Code, text: 'Coding தெரியாமலேயே Website உருவாக்குவது எப்படி?', color: '#DC2626' },
@@ -76,7 +148,43 @@ export const WorkshopRegistrationView: React.FC<WorkshopRegistrationViewProps> =
       { icon: Award, text: 'Official Certificate of Participation', color: '#D97706' },
       { icon: Zap, text: 'CODING அனுபவம் தேவையில்லை!', color: '#F59E0B' },
     ],
-  };
+  },
+];
+
+function getInitialWorkshopId(): string {
+  if (typeof window !== 'undefined') {
+    const params = new URLSearchParams(window.location.search);
+    const w = (params.get('workshop') || '').toLowerCase();
+    if (w.includes('paytech')) return 'paytech-builder-2026';
+    if (w.includes('power')) return 'power-bi-2026';
+    if (w.includes('webspark')) return 'webspark-ai-2026';
+  }
+  return 'power-bi-2026';
+}
+
+export const WorkshopRegistrationView: React.FC<WorkshopRegistrationViewProps> = ({
+  onBackToHome,
+  onNavigateLogin,
+}) => {
+  // Selected Workshop State
+  const [selectedWorkshopId, setSelectedWorkshopId] = useState<string>(getInitialWorkshopId);
+  const workshopDetails =
+    WORKSHOPS_LIST.find((w) => w.id === selectedWorkshopId) || WORKSHOPS_LIST[0];
+
+  // Form State
+  const [studentName, setStudentName] = useState('');
+  const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
+  const [schoolName, setSchoolName] = useState('');
+  const [grade, setGrade] = useState('Class 9 - 10 (High School)');
+  const [city, setCity] = useState('');
+  const [notes, setNotes] = useState('');
+  const paymentAmount = workshopDetails.fee; // Official Workshop Pass Fee (₹99)
+
+  // UI state
+  const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
+  const [confirmedTicket, setConfirmedTicket] = useState<WorkshopRegistration | null>(null);
 
   const fireCelebration = () => {
     confetti({
@@ -119,8 +227,12 @@ export const WorkshopRegistrationView: React.FC<WorkshopRegistrationViewProps> =
     setLoading(true);
 
     try {
+      const fullWorkshopTitle = `${workshopDetails.title} ${workshopDetails.highlightWord} - ${workshopDetails.subheading}`;
+
       // 1. Create Order via Backend for Official Workshop Pass (₹99)
       const orderRes = await api.createWorkshopOrder({
+        workshopId: workshopDetails.id,
+        workshopName: fullWorkshopTitle,
         studentName: studentName.trim(),
         email: email.trim().toLowerCase(),
         phone: phone.trim(),
@@ -138,7 +250,7 @@ export const WorkshopRegistrationView: React.FC<WorkshopRegistrationViewProps> =
       // Meta Pixel: Track Checkout Initiation
       if (typeof window.fbq === 'function') {
         window.fbq('track', 'InitiateCheckout', {
-          content_name: 'WebSpark AI Workshop',
+          content_name: fullWorkshopTitle,
           value: paymentAmount,
           currency: 'INR',
         });
@@ -154,6 +266,8 @@ export const WorkshopRegistrationView: React.FC<WorkshopRegistrationViewProps> =
           razorpay_payment_id: simPaymentId,
           razorpay_signature: 'mock_signature_success',
           registrationId: orderData.registrationId,
+          workshopId: workshopDetails.id,
+          workshopName: fullWorkshopTitle,
           studentName: studentName.trim(),
           email: email.trim(),
           phone: phone.trim(),
@@ -169,7 +283,7 @@ export const WorkshopRegistrationView: React.FC<WorkshopRegistrationViewProps> =
           // Meta Pixel: Track Purchase Conversion
           if (typeof window.fbq === 'function') {
             window.fbq('track', 'Purchase', {
-              content_name: 'WebSpark AI Workshop',
+              content_name: fullWorkshopTitle,
               value: paymentAmount,
               currency: 'INR',
             });
@@ -187,7 +301,7 @@ export const WorkshopRegistrationView: React.FC<WorkshopRegistrationViewProps> =
         amount: orderData.amount || paymentAmount * 100, // 9900 paise for ₹99
         currency: orderData.currency || 'INR',
         name: 'WeGrow Skill Campus & B School',
-        description: 'WebSpark AI - AI Website Building Workshop (Fee: ₹99)',
+        description: `${workshopDetails.title} ${workshopDetails.highlightWord} (Fee: ₹${paymentAmount})`,
         image: '/wegrow-logo.webp',
         order_id: orderData.orderId,
         handler: async (response: any) => {
@@ -198,6 +312,8 @@ export const WorkshopRegistrationView: React.FC<WorkshopRegistrationViewProps> =
               razorpay_payment_id: response.razorpay_payment_id,
               razorpay_signature: response.razorpay_signature || 'mock_signature_success',
               registrationId: orderData.registrationId,
+              workshopId: workshopDetails.id,
+              workshopName: fullWorkshopTitle,
               studentName: studentName.trim(),
               email: email.trim(),
               phone: phone.trim(),
@@ -213,7 +329,7 @@ export const WorkshopRegistrationView: React.FC<WorkshopRegistrationViewProps> =
               // Meta Pixel: Track Purchase Conversion
               if (typeof window.fbq === 'function') {
                 window.fbq('track', 'Purchase', {
-                  content_name: 'WebSpark AI Workshop',
+                  content_name: fullWorkshopTitle,
                   value: paymentAmount,
                   currency: 'INR',
                 });
@@ -234,8 +350,9 @@ export const WorkshopRegistrationView: React.FC<WorkshopRegistrationViewProps> =
         },
         notes: {
           registrationId: orderData.registrationId,
+          workshopId: workshopDetails.id,
           school: schoolName,
-          workshop: 'WebSpark AI Workshop',
+          workshop: fullWorkshopTitle,
         },
         theme: {
           color: '#F26A1B',
@@ -339,7 +456,9 @@ export const WorkshopRegistrationView: React.FC<WorkshopRegistrationViewProps> =
                   <span className="text-[9px] sm:text-[10px] font-black text-amber-400 uppercase tracking-widest block">
                     WeGrow Official Pass
                   </span>
-                  <h3 className="text-base sm:text-lg font-black text-white">{workshopDetails.title}</h3>
+                  <h3 className="text-base sm:text-lg font-black text-white">
+                    {workshopDetails.title} {workshopDetails.highlightWord}
+                  </h3>
                   <p className="text-[11px] sm:text-xs text-orange-300">{workshopDetails.subheading}</p>
                 </div>
                 <div className="text-right">
@@ -397,16 +516,16 @@ export const WorkshopRegistrationView: React.FC<WorkshopRegistrationViewProps> =
             <div className="bg-orange-500/20 border border-orange-500/35 rounded-xl p-3.5 mb-6 relative z-10 text-xs text-orange-100 leading-relaxed">
               <strong className="text-orange-300 block mb-1 font-bold">📲 What Happens Next:</strong>
               1. A confirmation receipt has been dispatched to your email &amp; WhatsApp.<br />
-              2. Venue: <strong>{workshopDetails.venue}</strong> ({workshopDetails.address}).<br />
-              3. Timing: <strong>{workshopDetails.date} from {workshopDetails.time}</strong>.<br />
-              4. Please arrive 15 minutes before 10:30 AM at the campus.
+              2. Mode / Venue: <strong>{workshopDetails.venue}</strong> ({workshopDetails.address}).<br />
+              3. Schedule: <strong>{workshopDetails.date} • {workshopDetails.time}</strong>.<br />
+              4. Helpline: <strong>{workshopDetails.helpline}</strong> for any queries or support.
             </div>
 
             {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row gap-3 relative z-10">
               <a
-                href={`https://wa.me/919363337331?text=${encodeURIComponent(
-                  `Hi WeGrow! I have registered for WebSpark AI Workshop. My Reg ID is ${confirmedTicket.registrationId}. Please share workshop directions & updates.`
+                href={`https://wa.me/${workshopDetails.whatsappDigits}?text=${encodeURIComponent(
+                  `Hi WeGrow! I have registered for ${workshopDetails.title} ${workshopDetails.highlightWord}. My Reg ID is ${confirmedTicket.registrationId}. Please share workshop updates.`
                 )}`}
                 target="_blank"
                 rel="noreferrer"
@@ -433,163 +552,214 @@ export const WorkshopRegistrationView: React.FC<WorkshopRegistrationViewProps> =
             </div>
           </div>
         ) : (
-          /* Main Workshop & Registration Form Grid */
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
-            {/* Left Column: Workshop Details & Visual Poster */}
-            <div className="lg:col-span-6 space-y-5">
-              {/* Top Badge */}
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-orange-500/20 border border-orange-500/40 rounded-full text-orange-300 text-xs font-black tracking-wide uppercase">
-                <Sparkles size={13} className="text-yellow-400" />
-                Live AI Website Building Workshop for School Students
+          <div className="space-y-6">
+            {/* Workshop Switcher Cards */}
+            <div className="bg-white/5 border border-white/15 rounded-2xl p-3 sm:p-4 backdrop-blur-md">
+              <div className="flex items-center justify-between mb-2.5 px-1">
+                <span className="text-[11px] sm:text-xs font-black text-amber-300 uppercase tracking-wider flex items-center gap-1.5">
+                  <Sparkles size={13} /> Choose Your Workshop (₹99 Only)
+                </span>
+                <span className="text-[10px] text-slate-300 hidden sm:inline">
+                  Click a workshop below to view details &amp; register
+                </span>
               </div>
-
-              {/* Title & Tagline */}
-              <div>
-                <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
-                  WebSpark{' '}
-                  <span
-                    style={{
-                      color: '#FFC21A',
-                      textShadow: '0 0 25px rgba(255, 194, 26, 0.45)',
-                    }}
-                  >
-                    AI
-                  </span>
-                </h1>
-                <p className="text-base sm:text-xl font-bold text-amber-300 mt-0.5">
-                  AI Website Building Workshop
-                </p>
-                <div className="inline-block mt-2 px-3 py-1 rounded-xl bg-orange-500/20 border border-orange-500/30 text-white font-extrabold text-sm sm:text-base">
-                  ⚡ Build Your Own Website with AI!
-                </div>
-              </div>
-
-              {/* Official Workshop Visual Poster Card - Clean Framed */}
-              <div className="relative rounded-3xl overflow-hidden border-2 border-white/20 hover:border-orange-400/50 shadow-2xl bg-white transition duration-300">
-                <img
-                  src="/webspark-ai-workshop.jpg"
-                  alt="WebSpark AI - AI Website Building Workshop Poster"
-                  className="w-full h-auto object-cover block"
-                  onError={(e) => {
-                    (e.currentTarget as HTMLElement).style.display = 'none';
-                  }}
-                />
-              </div>
-
-              {/* Schedule Highlights Bar (Date, Time, Mode) */}
-              <div className="grid grid-cols-3 gap-2 sm:gap-3 bg-white/10 border border-white/15 rounded-2xl p-3 sm:p-4 backdrop-blur-md shadow-lg">
-                <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-1.5 sm:gap-2.5">
-                  <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-orange-500/25 border border-orange-500/40 flex items-center justify-center text-orange-400 shrink-0">
-                    <Calendar size={16} />
-                  </div>
-                  <div>
-                    <span className="text-[9px] sm:text-[10px] font-bold text-slate-300 uppercase block">Date</span>
-                    <span className="text-[11px] sm:text-xs font-black text-white whitespace-nowrap">
-                      {workshopDetails.date}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-1.5 sm:gap-2.5">
-                  <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-yellow-500/25 border border-yellow-500/40 flex items-center justify-center text-yellow-300 shrink-0">
-                    <Clock size={16} />
-                  </div>
-                  <div>
-                    <span className="text-[9px] sm:text-[10px] font-bold text-slate-300 uppercase block">Time</span>
-                    <span className="text-[11px] sm:text-xs font-black text-white whitespace-nowrap">
-                      10:30 AM – 12:30 PM
-                    </span>
-                  </div>
-                </div>
-
-                <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-1.5 sm:gap-2.5">
-                  <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-blue-500/25 border border-blue-500/40 flex items-center justify-center text-blue-300 shrink-0">
-                    <MapPin size={16} />
-                  </div>
-                  <div>
-                    <span className="text-[9px] sm:text-[10px] font-bold text-slate-300 uppercase block">Mode</span>
-                    <span className="text-[11px] sm:text-xs font-black text-white whitespace-nowrap">
-                      Offline Workshop
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Venue Address Banner */}
-              <div className="bg-white/10 border border-white/15 rounded-2xl p-3.5 sm:p-4 backdrop-blur-md flex items-start gap-3">
-                <div className="w-9 h-9 rounded-xl bg-emerald-500/25 border border-emerald-500/40 flex items-center justify-center text-emerald-300 shrink-0 mt-0.5">
-                  <MapPin size={18} />
-                </div>
-                <div className="text-xs">
-                  <span className="font-black text-amber-300 block text-xs sm:text-sm">
-                    {workshopDetails.venue} (நேரடி வகுப்பு)
-                  </span>
-                  <p className="text-slate-200 mt-0.5 leading-relaxed text-[11px] sm:text-xs">
-                    {workshopDetails.address}
-                  </p>
-                </div>
-              </div>
-
-              {/* What You Will Learn List */}
-              <div className="bg-white/10 border border-white/15 rounded-2xl p-4 sm:p-5 backdrop-blur-md space-y-3">
-                <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wider flex items-center gap-2">
-                  <Sparkles size={15} className="text-yellow-400" />
-                  What Students Learn in 2 Hours:
-                </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                  {workshopDetails.features.map((feat, idx) => {
-                    const IconComp = feat.icon;
-                    return (
-                      <div
-                        key={idx}
-                        className="flex items-center gap-2.5 bg-white/10 p-2.5 rounded-xl border border-white/10"
-                      >
-                        <div
-                          className="w-6 h-6 rounded-lg flex items-center justify-center shrink-0"
-                          style={{ backgroundColor: `${feat.color}25` }}
-                        >
-                          <IconComp size={14} style={{ color: feat.color }} />
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                {WORKSHOPS_LIST.map((w) => {
+                  const isActive = w.id === selectedWorkshopId;
+                  return (
+                    <button
+                      key={w.id}
+                      type="button"
+                      onClick={() => {
+                        setSelectedWorkshopId(w.id);
+                        setErrorMsg('');
+                      }}
+                      className={`text-left p-3 rounded-xl border-2 transition flex items-center gap-3 cursor-pointer ${
+                        isActive
+                          ? 'bg-gradient-to-r from-orange-500/25 to-amber-500/20 border-amber-400 shadow-lg shadow-orange-500/15'
+                          : 'bg-white/5 border-white/10 hover:bg-white/10 hover:border-white/25'
+                      }`}
+                    >
+                      <img
+                        src={w.posterUrl}
+                        alt={w.title}
+                        className="w-12 h-12 rounded-lg object-cover border border-white/20 shrink-0 bg-white"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between gap-1">
+                          <span className="text-xs sm:text-sm font-black text-white truncate">
+                            {w.title} {w.highlightWord}
+                          </span>
+                          <span className="text-[10px] font-black px-1.5 py-0.5 rounded bg-amber-400 text-[#0B1F4D] shrink-0">
+                            ₹{w.fee}
+                          </span>
                         </div>
-                        <span className="text-slate-100 font-semibold text-[11px] sm:text-xs">{feat.text}</span>
+                        <p className="text-[10px] text-amber-200/90 truncate mt-0.5">{w.date}</p>
+                        <p className="text-[10px] text-slate-300 truncate">{w.shortMode}</p>
                       </div>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Mobile CTA Helper */}
-              <div className="block lg:hidden text-center pt-1">
-                <button
-                  type="button"
-                  onClick={scrollToForm}
-                  className="w-full bg-gradient-to-r from-orange-500 to-amber-500 text-white font-extrabold py-3 px-4 rounded-xl text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  <span>Register Now for ₹99</span>
-                  <ChevronRight size={16} />
-                </button>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            {/* Right Column: High-Contrast Crisp White Registration Form Card */}
-            <div className="lg:col-span-6" id="registration-form-card">
-              <div className="bg-white text-slate-900 rounded-3xl p-5 sm:p-8 shadow-2xl border-4 border-orange-500/20 relative">
-                {/* Form Header */}
-                <div className="border-b border-slate-200 pb-4 mb-5">
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="text-[11px] font-black tracking-widest text-[#F26A1B] uppercase">
-                      Official Registration
-                    </span>
-                    <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-black border border-emerald-300">
-                      ⚡ Seat Fee: ₹99 Only
-                    </span>
-                  </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-[#0B1F4D]">
-                    Register for WebSpark AI
-                  </h2>
-                  <p className="text-xs text-slate-500 mt-1">
-                    Fill the details below to secure your live workshop seat &amp; receive admission ticket.
-                  </p>
+            {/* Main Workshop & Registration Form Grid */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+              {/* Left Column: Workshop Details & Visual Poster */}
+              <div className="lg:col-span-6 space-y-5">
+                {/* Top Badge */}
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-orange-500/20 border border-orange-500/40 rounded-full text-orange-300 text-xs font-black tracking-wide uppercase">
+                  <Sparkles size={13} className="text-yellow-400" />
+                  {workshopDetails.badge}
                 </div>
+
+                {/* Title & Tagline */}
+                <div>
+                  <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
+                    {workshopDetails.title}{' '}
+                    <span
+                      style={{
+                        color: '#FFC21A',
+                        textShadow: '0 0 25px rgba(255, 194, 26, 0.45)',
+                      }}
+                    >
+                      {workshopDetails.highlightWord}
+                    </span>
+                  </h1>
+                  <p className="text-base sm:text-xl font-bold text-amber-300 mt-0.5">
+                    {workshopDetails.subheading}
+                  </p>
+                  <div className="inline-block mt-2 px-3 py-1 rounded-xl bg-orange-500/20 border border-orange-500/30 text-white font-extrabold text-sm sm:text-base">
+                    {workshopDetails.tagline}
+                  </div>
+                </div>
+
+                {/* Official Workshop Visual Poster Card - Clean Framed */}
+                <div className="relative rounded-3xl overflow-hidden border-2 border-white/20 hover:border-orange-400/50 shadow-2xl bg-white transition duration-300">
+                  <img
+                    src={workshopDetails.posterUrl}
+                    alt={`${workshopDetails.title} ${workshopDetails.highlightWord} Poster`}
+                    className="w-full h-auto object-cover block"
+                    onError={(e) => {
+                      (e.currentTarget as HTMLElement).style.display = 'none';
+                    }}
+                  />
+                </div>
+
+                {/* Schedule Highlights Bar (Date, Time, Mode) */}
+                <div className="grid grid-cols-3 gap-2 sm:gap-3 bg-white/10 border border-white/15 rounded-2xl p-3 sm:p-4 backdrop-blur-md shadow-lg">
+                  <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-1.5 sm:gap-2.5">
+                    <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-orange-500/25 border border-orange-500/40 flex items-center justify-center text-orange-400 shrink-0">
+                      <Calendar size={16} />
+                    </div>
+                    <div className="min-w-0">
+                      <span className="text-[9px] sm:text-[10px] font-bold text-slate-300 uppercase block">Date</span>
+                      <span className="text-[11px] sm:text-xs font-black text-white block truncate">
+                        {workshopDetails.date}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-1.5 sm:gap-2.5">
+                    <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-yellow-500/25 border border-yellow-500/40 flex items-center justify-center text-yellow-300 shrink-0">
+                      <Clock size={16} />
+                    </div>
+                    <div className="min-w-0">
+                      <span className="text-[9px] sm:text-[10px] font-bold text-slate-300 uppercase block">Time</span>
+                      <span className="text-[11px] sm:text-xs font-black text-white block truncate">
+                        {workshopDetails.time}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-1.5 sm:gap-2.5">
+                    <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-blue-500/25 border border-blue-500/40 flex items-center justify-center text-blue-300 shrink-0">
+                      <MapPin size={16} />
+                    </div>
+                    <div className="min-w-0">
+                      <span className="text-[9px] sm:text-[10px] font-bold text-slate-300 uppercase block">Mode</span>
+                      <span className="text-[11px] sm:text-xs font-black text-white block truncate">
+                        {workshopDetails.shortMode}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Venue Address Banner */}
+                <div className="bg-white/10 border border-white/15 rounded-2xl p-3.5 sm:p-4 backdrop-blur-md flex items-start gap-3">
+                  <div className="w-9 h-9 rounded-xl bg-emerald-500/25 border border-emerald-500/40 flex items-center justify-center text-emerald-300 shrink-0 mt-0.5">
+                    <MapPin size={18} />
+                  </div>
+                  <div className="text-xs">
+                    <span className="font-black text-amber-300 block text-xs sm:text-sm">
+                      {workshopDetails.venue}
+                    </span>
+                    <p className="text-slate-200 mt-0.5 leading-relaxed text-[11px] sm:text-xs">
+                      {workshopDetails.address}
+                    </p>
+                  </div>
+                </div>
+
+                {/* What You Will Learn List */}
+                <div className="bg-white/10 border border-white/15 rounded-2xl p-4 sm:p-5 backdrop-blur-md space-y-3">
+                  <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wider flex items-center gap-2">
+                    <Sparkles size={15} className="text-yellow-400" />
+                    {workshopDetails.learnHeading}
+                  </h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                    {workshopDetails.features.map((feat, idx) => {
+                      const IconComp = feat.icon;
+                      return (
+                        <div
+                          key={idx}
+                          className="flex items-center gap-2.5 bg-white/10 p-2.5 rounded-xl border border-white/10"
+                        >
+                          <div
+                            className="w-6 h-6 rounded-lg flex items-center justify-center shrink-0"
+                            style={{ backgroundColor: `${feat.color}25` }}
+                          >
+                            <IconComp size={14} style={{ color: feat.color }} />
+                          </div>
+                          <span className="text-slate-100 font-semibold text-[11px] sm:text-xs">{feat.text}</span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Mobile CTA Helper */}
+                <div className="block lg:hidden text-center pt-1">
+                  <button
+                    type="button"
+                    onClick={scrollToForm}
+                    className="w-full bg-gradient-to-r from-orange-500 to-amber-500 text-white font-extrabold py-3 px-4 rounded-xl text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <span>Register Now for ₹{workshopDetails.fee}</span>
+                    <ChevronRight size={16} />
+                  </button>
+                </div>
+              </div>
+
+              {/* Right Column: High-Contrast Crisp White Registration Form Card */}
+              <div className="lg:col-span-6" id="registration-form-card">
+                <div className="bg-white text-slate-900 rounded-3xl p-5 sm:p-8 shadow-2xl border-4 border-orange-500/20 relative">
+                  {/* Form Header */}
+                  <div className="border-b border-slate-200 pb-4 mb-5">
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-[11px] font-black tracking-widest text-[#F26A1B] uppercase">
+                        Official Registration
+                      </span>
+                      <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-black border border-emerald-300">
+                        ⚡ Seat Fee: ₹{workshopDetails.fee} Only
+                      </span>
+                    </div>
+                    <h2 className="text-xl sm:text-2xl font-black text-[#0B1F4D]">
+                      Register for {workshopDetails.title} {workshopDetails.highlightWord}
+                    </h2>
+                    <p className="text-xs text-slate-500 mt-1">
+                      Fill the details below to secure your workshop seat &amp; receive your official pass.
+                    </p>
+                  </div>
 
                 {/* Error Alert */}
                 {errorMsg && (
@@ -724,11 +894,11 @@ export const WorkshopRegistrationView: React.FC<WorkshopRegistrationViewProps> =
                   <div className="bg-[#FFF9F3] border-2 border-[#FFE3C7] rounded-2xl p-4 my-4">
                     <div className="flex items-center justify-between text-xs text-slate-600 mb-1.5">
                       <span>Standard Workshop Pass:</span>
-                      <span className="line-through text-slate-400 font-semibold">₹499</span>
+                      <span className="line-through text-slate-400 font-semibold">₹{workshopDetails.originalFee}</span>
                     </div>
                     <div className="flex items-center justify-between text-xs text-slate-600 mb-2">
                       <span>Student Early-Bird Subsidy:</span>
-                      <span className="text-emerald-700 font-black">- ₹400</span>
+                      <span className="text-emerald-700 font-black">- ₹{workshopDetails.originalFee - workshopDetails.fee}</span>
                     </div>
                     <div className="h-px bg-[#FED7AA] my-2" />
                     <div className="flex items-center justify-between">
@@ -736,10 +906,10 @@ export const WorkshopRegistrationView: React.FC<WorkshopRegistrationViewProps> =
                         <span className="text-xs font-black text-[#0B1F4D] uppercase block">
                           Total Payable Now:
                         </span>
-                        <span className="text-[10px] text-slate-500">2-hour live hands-on + certificate</span>
+                        <span className="text-[10px] text-slate-500">Hands-on live training + certificate</span>
                       </div>
                       <div className="text-right">
-                        <span className="text-2xl sm:text-3xl font-black text-[#F26A1B]">₹99</span>
+                        <span className="text-2xl sm:text-3xl font-black text-[#F26A1B]">₹{workshopDetails.fee}</span>
                       </div>
                     </div>
                   </div>
@@ -790,6 +960,7 @@ export const WorkshopRegistrationView: React.FC<WorkshopRegistrationViewProps> =
                 </form>
               </div>
             </div>
+            </div>
           </div>
         )}
       </main>
@@ -799,11 +970,11 @@ export const WorkshopRegistrationView: React.FC<WorkshopRegistrationViewProps> =
         <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#071738]/95 backdrop-blur-lg border-t border-orange-500/40 p-3 flex items-center justify-between shadow-2xl">
           <div>
             <span className="text-[10px] text-slate-300 font-bold uppercase block leading-none">
-              Workshop Seat
+              {workshopDetails.title} {workshopDetails.highlightWord}
             </span>
             <div className="flex items-baseline gap-1 mt-0.5">
-              <span className="text-xl font-black text-amber-300">₹99</span>
-              <span className="text-[10px] text-slate-400 line-through">₹499</span>
+              <span className="text-xl font-black text-amber-300">₹{workshopDetails.fee}</span>
+              <span className="text-[10px] text-slate-400 line-through">₹{workshopDetails.originalFee}</span>
             </div>
           </div>
 

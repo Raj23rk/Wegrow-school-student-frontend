@@ -41,6 +41,7 @@ export const AdminWorkshopRegistrations: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | 'paid' | 'pending'>('all');
+  const [workshopFilter, setWorkshopFilter] = useState<'all' | 'power-bi-2026' | 'paytech-builder-2026' | 'webspark-ai-2026'>('all');
   const [copySuccess, setCopySuccess] = useState(false);
 
   // Modals
@@ -48,6 +49,7 @@ export const AdminWorkshopRegistrations: React.FC = () => {
   const [showAddModal, setShowAddModal] = useState(false);
 
   // Manual Form State
+  const [manualWorkshopId, setManualWorkshopId] = useState<'power-bi-2026' | 'paytech-builder-2026' | 'webspark-ai-2026'>('power-bi-2026');
   const [manualName, setManualName] = useState('');
   const [manualPhone, setManualPhone] = useState('');
   const [manualEmail, setManualEmail] = useState('');
@@ -62,6 +64,7 @@ export const AdminWorkshopRegistrations: React.FC = () => {
     try {
       const res = await api.getWorkshopRegistrations({
         status: statusFilter !== 'all' ? statusFilter : undefined,
+        workshopId: workshopFilter !== 'all' ? workshopFilter : undefined,
         search: searchQuery || undefined,
       });
 
@@ -80,7 +83,7 @@ export const AdminWorkshopRegistrations: React.FC = () => {
 
   useEffect(() => {
     loadRegistrations();
-  }, [statusFilter]);
+  }, [statusFilter, workshopFilter]);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -143,6 +146,7 @@ export const AdminWorkshopRegistrations: React.FC = () => {
     setSavingManual(true);
     try {
       const res = await api.createWorkshopManualRegistration({
+        workshopId: manualWorkshopId,
         studentName: manualName.trim(),
         phone: manualPhone.trim(),
         email: manualEmail.trim(),
@@ -198,11 +202,13 @@ export const AdminWorkshopRegistrations: React.FC = () => {
               Special Workshop Manager
             </div>
             <h1 className="text-2xl sm:text-3xl font-black text-[#0B1F4D] flex items-center gap-2">
-              WebSpark AI Workshop Registrations
+              WeGrow Workshop Registrations
             </h1>
             <p className="text-xs sm:text-sm text-slate-600 mt-1">
-              Live school student participants, Razorpay fee collections (₹99), and attendee roster for{' '}
-              <strong className="text-orange-600 font-extrabold">05 December 2026</strong> (10:30 AM – 12:30 PM).
+              Live participants, Razorpay fee collections (₹99), and roster across{' '}
+              <strong className="text-orange-600 font-extrabold">Power BI Workshop</strong>,{' '}
+              <strong className="text-blue-700 font-extrabold">PayTech Builder</strong> &amp;{' '}
+              <strong className="text-slate-800 font-extrabold">WebSpark AI</strong>.
             </p>
           </div>
 
@@ -301,10 +307,10 @@ export const AdminWorkshopRegistrations: React.FC = () => {
         </div>
       </div>
 
-      {/* Toolbar: Search & Status Filters */}
-      <div className="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+      {/* Toolbar: Search, Workshop Filter & Status Filters */}
+      <div className="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-sm flex flex-col lg:flex-row items-center justify-between gap-4">
         {/* Search */}
-        <form onSubmit={handleSearchSubmit} className="relative w-full sm:w-80">
+        <form onSubmit={handleSearchSubmit} className="relative w-full lg:w-72">
           <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
             type="text"
@@ -314,6 +320,21 @@ export const AdminWorkshopRegistrations: React.FC = () => {
             className="w-full bg-slate-50 hover:bg-white focus:bg-white border border-slate-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/15 rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-slate-900 placeholder-slate-400 outline-none transition"
           />
         </form>
+
+        {/* Workshop Filter */}
+        <div className="flex items-center gap-2 w-full lg:w-auto">
+          <Filter size={15} className="text-slate-400 shrink-0" />
+          <select
+            value={workshopFilter}
+            onChange={(e) => setWorkshopFilter(e.target.value as any)}
+            className="w-full lg:w-64 bg-slate-50 hover:bg-white focus:bg-white border border-slate-200 focus:border-orange-500 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-slate-800 outline-none transition cursor-pointer"
+          >
+            <option value="all">All Workshops</option>
+            <option value="power-bi-2026">Power BI Workshop (19 Dec)</option>
+            <option value="paytech-builder-2026">PayTech Builder (React+Python+Razorpay)</option>
+            <option value="webspark-ai-2026">WebSpark AI Workshop</option>
+          </select>
+        </div>
 
         {/* Status Filter Tabs */}
         <div className="flex items-center gap-1.5 p-1 bg-slate-100 rounded-xl border border-slate-200 w-full sm:w-auto justify-center">
@@ -390,11 +411,16 @@ export const AdminWorkshopRegistrations: React.FC = () => {
                       key={reg.registrationId}
                       className="hover:bg-orange-50/40 transition"
                     >
-                      {/* Registration ID */}
+                      {/* Registration ID & Workshop */}
                       <td className="py-3.5 px-4">
                         <span className="font-mono text-xs font-black text-orange-600 bg-orange-50 px-2 py-0.5 rounded-md border border-orange-200/60 inline-block">
                           {reg.registrationId}
                         </span>
+                        <div className="mt-1">
+                          <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200 max-w-[160px] truncate">
+                            {reg.workshopName || 'WebSpark AI'}
+                          </span>
+                        </div>
                       </td>
 
                       {/* Student & School */}
@@ -624,6 +650,19 @@ export const AdminWorkshopRegistrations: React.FC = () => {
             </div>
 
             <form onSubmit={handleSaveManualRegistration} className="space-y-3.5 text-xs">
+              <div>
+                <label className="block font-bold text-slate-700 mb-1">Select Workshop *</label>
+                <select
+                  value={manualWorkshopId}
+                  onChange={(e) => setManualWorkshopId(e.target.value as any)}
+                  className="w-full bg-slate-50 hover:bg-white focus:bg-white border border-slate-200 focus:border-orange-500 rounded-xl px-3.5 py-2.5 text-slate-900 font-semibold outline-none transition"
+                >
+                  <option value="power-bi-2026">Power BI Workshop (19 Dec 2026)</option>
+                  <option value="paytech-builder-2026">PayTech Builder (React + Python + Razorpay)</option>
+                  <option value="webspark-ai-2026">WebSpark AI Workshop</option>
+                </select>
+              </div>
+
               <div>
                 <label className="block font-bold text-slate-700 mb-1">Student Full Name *</label>
                 <input

@@ -250,9 +250,11 @@ export const api = {
     pdfName?: string;
   }) => request('/v1/notifications/whatsapp', { method: 'POST', body: JSON.stringify(payload) }),
 
-  // WebSpark AI Workshop Endpoints
+  // Workshop Endpoints (Power BI, PayTech Builder, WebSpark AI)
   getWorkshopDetails: () => request('/workshop/details'),
   createWorkshopOrder: (payload: {
+    workshopId?: string;
+    workshopName?: string;
     studentName: string;
     email: string;
     phone: string;
@@ -267,6 +269,8 @@ export const api = {
     razorpay_payment_id: string;
     razorpay_signature?: string;
     registrationId?: string;
+    workshopId?: string;
+    workshopName?: string;
     studentName?: string;
     email?: string;
     phone?: string;
@@ -275,10 +279,11 @@ export const api = {
     city?: string;
     amount?: number;
   }) => request('/workshop/verify-payment', { method: 'POST', body: JSON.stringify(payload) }),
-  getWorkshopRegistrations: (filters?: { status?: string; search?: string }) => {
+  getWorkshopRegistrations: (filters?: { status?: string; search?: string; workshopId?: string }) => {
     const params = new URLSearchParams();
     if (filters?.status) params.append('status', filters.status);
     if (filters?.search) params.append('search', filters.search);
+    if (filters?.workshopId) params.append('workshopId', filters.workshopId);
     const qs = params.toString();
     return request(`/workshop/registrations${qs ? `?${qs}` : ''}`);
   },
