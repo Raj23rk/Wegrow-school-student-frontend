@@ -12,6 +12,7 @@ import { FeesPayments } from './pages/FeesPayments';
 import { Profile } from './pages/Profile';
 import { StudentAttendance } from './pages/StudentAttendance';
 import { WorkshopRegistrationView } from './pages/WorkshopRegistrationView';
+import { LittleAiExplorersView } from './pages/LittleAiExplorersView';
 import { AdminControlCenter, AdminTab } from './pages/AdminControlCenter';
 import { LandingPage } from './landing/LandingPage';
 import { StudentLoginView } from './landing/StudentLoginView';
@@ -49,7 +50,7 @@ export const navigateToRoute = (route: string, replace = false) => {
 
 export function App() {
   const [student, setStudent] = useState<Student | null>(null);
-  const [publicView, setPublicView] = useState<'landing' | 'login' | 'workshop'>('landing');
+  const [publicView, setPublicView] = useState<'landing' | 'login' | 'workshop' | 'little-ai-explorers'>('landing');
   const [currentTab, setCurrentTab] = useState<TabType>('dashboard');
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [loadingInitial, setLoadingInitial] = useState(true);
@@ -78,6 +79,12 @@ export function App() {
 
       if (route === 'login') {
         setPublicView('login');
+        return;
+      }
+
+      if (route === 'little-ai-explorers' || route === 'ai-explorers' || route === 'holiday-camp') {
+        setPublicView('little-ai-explorers');
+        setLoadingInitial(false);
         return;
       }
 
@@ -215,6 +222,12 @@ export function App() {
     // If no active session token exists in sessionStorage:
     if (!token) {
       setStudent(null);
+      if (route === 'little-ai-explorers' || route === 'ai-explorers' || route === 'holiday-camp') {
+        setPublicView('little-ai-explorers');
+        setLoadingInitial(false);
+        return;
+      }
+
       if (route === 'workshop' || route === 'webspark' || route === 'register') {
         setPublicView('workshop');
       } else if (route === 'login' || route === 'admin' || route.startsWith('admin')) {
@@ -279,6 +292,12 @@ export function App() {
     } catch {
       clearAuthSession();
       setStudent(null);
+      if (route === 'little-ai-explorers' || route === 'ai-explorers' || route === 'holiday-camp') {
+        setPublicView('little-ai-explorers');
+        setLoadingInitial(false);
+        return;
+      }
+
       if (route === 'workshop' || route === 'webspark' || route === 'register') {
         setPublicView('workshop');
       } else if (route === 'login' || route === 'admin' || route.startsWith('admin')) {
@@ -523,6 +542,21 @@ export function App() {
           onBackToHome={() => {
             setPublicView('landing');
             navigateToRoute('', true);
+          }}
+        />
+      );
+    }
+
+    if (publicView === 'little-ai-explorers') {
+      return (
+        <LittleAiExplorersView
+          onBackToHome={() => {
+            setPublicView('landing');
+            navigateToRoute('', true);
+          }}
+          onNavigateLogin={() => {
+            setPublicView('login');
+            navigateToRoute('login');
           }}
         />
       );
