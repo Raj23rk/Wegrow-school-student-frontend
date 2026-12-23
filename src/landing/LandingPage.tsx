@@ -17,8 +17,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenLogin, onOpenWor
       {onOpenWorkshop && (
         <div className="bg-gradient-to-r from-[#0B1F4D] via-[#1A3675] to-[#F26A1B] text-white px-4 py-2 text-center text-xs sm:text-sm font-extrabold flex flex-wrap items-center justify-center gap-2 shadow-inner">
           <span className="animate-pulse">🔥</span>
-          <span>New Workshops Open: Power BI (19 Dec) &amp; PayTech Builder (React + Python + Razorpay)</span>
-          <span className="hidden sm:inline">&bull; Fee: ₹99 Only</span>
+          <span>Kids AI &amp; Robotics Camp (Holiday Special 5 Days Workshop &bull; Dec 26 - 31 &bull; Sivakasi)</span>
+          <span className="hidden sm:inline">&bull; Fee: ₹999</span>
           <button
             onClick={onOpenWorkshop}
             className="ml-2 bg-[#FFC21A] text-[#0B1F4D] px-3 py-0.5 rounded-full text-xs font-black hover:bg-white transition cursor-pointer shadow-sm"

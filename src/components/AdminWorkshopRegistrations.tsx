@@ -41,7 +41,7 @@ export const AdminWorkshopRegistrations: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | 'paid' | 'pending'>('all');
-  const [workshopFilter, setWorkshopFilter] = useState<'all' | 'power-bi-2026' | 'paytech-builder-2026' | 'webspark-ai-2026' | 'little-ai-explorers-2026'>('all');
+  const [workshopFilter, setWorkshopFilter] = useState<'all' | 'kids-ai-robotics-camp-2026' | 'little-ai-explorers-2026' | 'kids-holiday-robotics-2026'>('all');
   const [copySuccess, setCopySuccess] = useState(false);
 
   // Modals
@@ -49,7 +49,7 @@ export const AdminWorkshopRegistrations: React.FC = () => {
   const [showAddModal, setShowAddModal] = useState(false);
 
   // Manual Form State
-  const [manualWorkshopId, setManualWorkshopId] = useState<'power-bi-2026' | 'paytech-builder-2026' | 'webspark-ai-2026' | 'little-ai-explorers-2026'>('power-bi-2026');
+  const [manualWorkshopId, setManualWorkshopId] = useState<'kids-ai-robotics-camp-2026' | 'little-ai-explorers-2026' | 'kids-holiday-robotics-2026'>('kids-ai-robotics-camp-2026');
   const [manualName, setManualName] = useState('');
   const [manualPhone, setManualPhone] = useState('');
   const [manualEmail, setManualEmail] = useState('');
@@ -205,10 +205,8 @@ export const AdminWorkshopRegistrations: React.FC = () => {
               WeGrow Workshop Registrations
             </h1>
             <p className="text-xs sm:text-sm text-slate-600 mt-1">
-              Live participants, Razorpay fee collections (₹99), and roster across{' '}
-              <strong className="text-orange-600 font-extrabold">Power BI Workshop</strong>,{' '}
-              <strong className="text-blue-700 font-extrabold">PayTech Builder</strong> &amp;{' '}
-              <strong className="text-slate-800 font-extrabold">WebSpark AI</strong>.
+              Live participants, Razorpay fee collections, and roster for{' '}
+              <strong className="text-blue-700 font-extrabold">Kids AI &amp; Robotics Camp (5 Days • ₹999)</strong> &amp; Holiday Camps.
             </p>
           </div>
 
@@ -330,10 +328,9 @@ export const AdminWorkshopRegistrations: React.FC = () => {
             className="w-full lg:w-64 bg-slate-50 hover:bg-white focus:bg-white border border-slate-200 focus:border-orange-500 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-slate-800 outline-none transition cursor-pointer"
           >
             <option value="all">All Workshops</option>
+            <option value="kids-ai-robotics-camp-2026">Kids AI &amp; Robotics Camp (5 Days • ₹999)</option>
+            <option value="kids-holiday-robotics-2026">Kids Holiday Camp - AI &amp; Robotics (6 Days • ₹999)</option>
             <option value="little-ai-explorers-2026">Little AI Explorers (₹499 Camp)</option>
-            <option value="power-bi-2026">Power BI Workshop (19 Dec)</option>
-            <option value="paytech-builder-2026">PayTech Builder (React+Python+Razorpay)</option>
-            <option value="webspark-ai-2026">WebSpark AI Workshop</option>
           </select>
         </div>
 
@@ -658,10 +655,9 @@ export const AdminWorkshopRegistrations: React.FC = () => {
                   onChange={(e) => setManualWorkshopId(e.target.value as any)}
                   className="w-full bg-slate-50 hover:bg-white focus:bg-white border border-slate-200 focus:border-orange-500 rounded-xl px-3.5 py-2.5 text-slate-900 font-semibold outline-none transition"
                 >
+                  <option value="kids-ai-robotics-camp-2026">Kids AI &amp; Robotics Camp - 5 Days (₹999)</option>
+                  <option value="kids-holiday-robotics-2026">Kids Holiday Camp - AI &amp; Robotics (6 Days • ₹999)</option>
                   <option value="little-ai-explorers-2026">Little AI Explorers - 6 Days Camp (₹499)</option>
-                  <option value="power-bi-2026">Power BI Workshop (19 Dec 2026)</option>
-                  <option value="paytech-builder-2026">PayTech Builder (React + Python + Razorpay)</option>
-                  <option value="webspark-ai-2026">WebSpark AI Workshop</option>
                 </select>
               </div>
 

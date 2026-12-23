@@ -13,6 +13,7 @@ import { Profile } from './pages/Profile';
 import { StudentAttendance } from './pages/StudentAttendance';
 import { WorkshopRegistrationView } from './pages/WorkshopRegistrationView';
 import { LittleAiExplorersView } from './pages/LittleAiExplorersView';
+import { KidsHolidayRoboticsView } from './pages/KidsHolidayRoboticsView';
 import { AdminControlCenter, AdminTab } from './pages/AdminControlCenter';
 import { LandingPage } from './landing/LandingPage';
 import { StudentLoginView } from './landing/StudentLoginView';
@@ -50,7 +51,7 @@ export const navigateToRoute = (route: string, replace = false) => {
 
 export function App() {
   const [student, setStudent] = useState<Student | null>(null);
-  const [publicView, setPublicView] = useState<'landing' | 'login' | 'workshop' | 'little-ai-explorers'>('landing');
+  const [publicView, setPublicView] = useState<'landing' | 'login' | 'workshop' | 'little-ai-explorers' | 'kids-holiday-camp'>('landing');
   const [currentTab, setCurrentTab] = useState<TabType>('dashboard');
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [loadingInitial, setLoadingInitial] = useState(true);
@@ -79,6 +80,12 @@ export function App() {
 
       if (route === 'login') {
         setPublicView('login');
+        return;
+      }
+
+      if (route === 'kids-holiday-camp' || route === 'ai-robotics' || route === 'robotics-camp') {
+        setPublicView('kids-holiday-camp');
+        setLoadingInitial(false);
         return;
       }
 
@@ -222,6 +229,12 @@ export function App() {
     // If no active session token exists in sessionStorage:
     if (!token) {
       setStudent(null);
+      if (route === 'kids-holiday-camp' || route === 'ai-robotics' || route === 'robotics-camp') {
+        setPublicView('kids-holiday-camp');
+        setLoadingInitial(false);
+        return;
+      }
+
       if (route === 'little-ai-explorers' || route === 'ai-explorers' || route === 'holiday-camp') {
         setPublicView('little-ai-explorers');
         setLoadingInitial(false);
@@ -292,6 +305,12 @@ export function App() {
     } catch {
       clearAuthSession();
       setStudent(null);
+      if (route === 'kids-holiday-camp' || route === 'ai-robotics' || route === 'robotics-camp') {
+        setPublicView('kids-holiday-camp');
+        setLoadingInitial(false);
+        return;
+      }
+
       if (route === 'little-ai-explorers' || route === 'ai-explorers' || route === 'holiday-camp') {
         setPublicView('little-ai-explorers');
         setLoadingInitial(false);
@@ -542,6 +561,21 @@ export function App() {
           onBackToHome={() => {
             setPublicView('landing');
             navigateToRoute('', true);
+          }}
+        />
+      );
+    }
+
+    if (publicView === 'kids-holiday-camp') {
+      return (
+        <KidsHolidayRoboticsView
+          onBackToHome={() => {
+            setPublicView('landing');
+            navigateToRoute('', true);
+          }}
+          onNavigateLogin={() => {
+            setPublicView('login');
+            navigateToRoute('login');
           }}
         />
       );
